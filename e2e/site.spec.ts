@@ -4,7 +4,9 @@ test('publishes the expected page title, canonical URL, and social links', async
   await page.goto('./');
 
   await expect(page).toHaveTitle('Moon — Personal links');
-  await expect(page.getByRole('heading', { level: 1, name: 'Moon' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Moon.' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 2, name: 'Find me around the web' })).toBeVisible();
+  await expect(page.locator('.phase-card')).toBeVisible();
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     'href',
     'https://8mno.github.io/Moon/',
@@ -29,6 +31,7 @@ test('switches between English LTR and Arabic RTL', async ({ page }) => {
   await page.getByRole('button', { name: 'Switch to Arabic' }).click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'ar');
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+  await expect(page.getByRole('heading', { level: 2, name: 'تجدني هنا على الإنترنت' })).toBeVisible();
 
   await page.getByRole('button', { name: 'التبديل إلى الإنجليزية' }).click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
@@ -45,6 +48,8 @@ test('does not overflow a narrow mobile viewport', async ({ page }) => {
   }));
 
   expect(dimensions.content).toBeLessThanOrEqual(dimensions.viewport);
+  await expect(page.locator('.link-group')).toHaveCount(3);
+  await expect(page.locator('.phase-card')).toBeVisible();
 });
 
 test('opens the link search with Ctrl+K and filters results', async ({ page }) => {
