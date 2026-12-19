@@ -43,6 +43,15 @@ export function App() {
       </a>
       <div className="page">
         <header className="topbar">
+          <a className="brand" href="#main" aria-label={profile.name}>
+            <span className="brand__symbol" aria-hidden="true">
+              <span />
+            </span>
+            <span className="brand__copy">
+              <span className="brand__name">{profile.name}</span>
+              <span className="brand__caption">{t.heroEyebrow}</span>
+            </span>
+          </a>
           <Controls
             onOpenSearch={() => {
               setSearchOpen(true);
@@ -52,21 +61,64 @@ export function App() {
 
         <main id="main" className="main">
           <section className="hero" aria-labelledby="name">
-            <h1 id="name" className="hero__name" lang="en">
-              {profile.name}
-            </h1>
-            <div className="hero__moon">
-              <MoonMark phase={phase} label={`${t.moonToday}: ${phaseLabel}`} />
+            <div className="hero__copy">
+              <p className="hero__eyebrow">
+                <span className="hero__eyebrow-mark" aria-hidden="true" />
+                {t.heroEyebrow}
+              </p>
+              <h1 id="name" className="hero__name" lang="en">
+                {profile.name}
+                <span className="hero__name-period">.</span>
+              </h1>
+              <p className="hero__handle" dir="ltr">
+                @{profile.handle}
+              </p>
+              {isPlaceholder(tagline) ? null : <p className="hero__tagline">{tagline}</p>}
             </div>
-            {isPlaceholder(tagline) ? null : <p className="hero__tagline">{tagline}</p>}
+
+            <aside className="phase-card" aria-label={`${t.moonToday}: ${phaseLabel}`}>
+              <div className="phase-card__top">
+                <span className="phase-card__caption">{t.phaseCaption}</span>
+                <span className="phase-card__status" aria-hidden="true" />
+              </div>
+              <div className="phase-card__visual">
+                <span className="phase-card__orbit phase-card__orbit--outer" />
+                <span className="phase-card__orbit phase-card__orbit--inner" />
+                <span className="phase-card__star phase-card__star--one" />
+                <span className="phase-card__star phase-card__star--two" />
+                <MoonMark phase={phase} label="" />
+              </div>
+              <div className="phase-card__bottom">
+                <div>
+                  <p className="phase-card__title">{t.moonToday}</p>
+                  <p className="phase-card__value">{phaseLabel}</p>
+                </div>
+                <span className="phase-card__symbol" aria-hidden="true">
+                  ✳
+                </span>
+              </div>
+            </aside>
           </section>
 
-          <LinkGroups links={links} />
+          <section className="links-section" aria-labelledby="links-heading">
+            <div className="links-section__heading">
+              <div>
+                <p className="section-eyebrow">{t.linksEyebrow}</p>
+                <h2 id="links-heading">{t.linksHeading}</h2>
+              </div>
+              <p className="links-section__description">{t.linksDescription}</p>
+            </div>
+            <LinkGroups links={links} />
+          </section>
         </main>
 
         <footer className="footer">
-          <span>{phaseLabel}</span>
-          <span dir="ltr">
+          <div className="footer__brand">
+            <span className="footer__symbol" aria-hidden="true" />
+            <span>{profile.name}</span>
+          </div>
+          <p>{t.footerNote}</p>
+          <span className="footer__copyright" dir="ltr">
             © {new Date().getFullYear()} {profile.name}
           </span>
         </footer>
