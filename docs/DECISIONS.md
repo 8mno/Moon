@@ -34,7 +34,7 @@ Approved decisions are recorded here so they are not asked twice.
 
 - **Font licence:** JiOS AE Medium was supplied by the owner. Its file allows embedding (`fsType` 0), but the licence terms are not known to us. The owner should confirm web use is permitted.
 - **WhatsApp handle:** the link `https://wa.me/@8mon` was used exactly as given. Every other account is `8mno`; confirm `8mon` is not a typo.
-- Tagline and bio (English and Arabic) are still empty.
+- Bio (English and Arabic) is still empty; the tagline is set. The bio is optional and not shown yet.
 
 - The site URL `https://8mno.github.io/Moon/` is the standard Pages address for this repo. Confirm it once Pages is enabled.
 - Pages source must be set to "GitHub Actions" in repository settings (owner action).

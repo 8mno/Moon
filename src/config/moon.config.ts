@@ -17,8 +17,8 @@ export const rawConfig: MoonConfigInput = {
     name: 'Moon',
     handle: '8mno',
     tagline: {
-      en: 'TODO: your tagline in English',
-      ar: 'TODO: your tagline in Arabic',
+      en: 'Say hello. I’m always up for a conversation.',
+      ar: 'تواصل معي، يسعدني الحديث معك.',
     },
   },
   links: [
