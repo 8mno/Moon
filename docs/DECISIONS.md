@@ -30,7 +30,7 @@ Approved decisions are recorded here so they are not asked twice.
 
 ## Open items
 
-- **WhatsApp destination:** the current config still contains `https://wa.me/@8mon`. The exact new username or complete public link has not yet been supplied.
+- **WhatsApp destination:** use the existing configured username `@8mon` with the username-link path `https://wa.me/8mon`; no phone number is exposed.
 - Bio (English and Arabic) is still empty; the tagline is set. The bio is optional and is not shown yet.
 - Pages source must be set to "GitHub Actions" in repository settings (owner action).
 - A raster social-preview image can be added later; this phase adds accurate metadata but does not point crawlers at an SVG preview that some platforms may reject.
