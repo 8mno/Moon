@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { App } from './App.tsx';
 import { PreferencesProvider } from './PreferencesContext.tsx';
@@ -29,9 +29,9 @@ describe('link search command palette', () => {
     });
     fireEvent.change(search, { target: { value: 'WhatsApp' } });
 
-    const result = screen.getByRole('link', { name: /WhatsApp/ });
+    const result = within(dialog).getByRole('link', { name: /WhatsApp/ });
     expect(result.getAttribute('href')).toBe('https://wa.me/8mon');
-    expect(screen.queryByRole('link', { name: /Telegram/ })).toBeNull();
+    expect(within(dialog).queryByRole('link', { name: /Telegram/ })).toBeNull();
 
     fireEvent.keyDown(window, { key: 'Escape' });
     expect(dialog.getAttribute('open')).toBeNull();
