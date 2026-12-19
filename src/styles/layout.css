@@ -1,3 +1,107 @@
+.page {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100dvh;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: clamp(var(--space-6), 5vw, var(--space-12));
+}
+
+/* Controls */
+.topbar {
+  display: flex;
+  justify-content: flex-end;
+  padding-block: var(--space-6);
+}
+
+.controls {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding-inline: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out);
+}
+
+.control--icon {
+  padding-inline: 0;
+}
+
+.control:hover {
+  border-color: var(--text-muted);
+  background: var(--surface);
+}
+
+/* Hero: a very large name with the moon tucked against it. */
+.hero {
+  position: relative;
+  padding-block: clamp(var(--space-8), 8vw, var(--space-24)) var(--space-12);
+}
+
+.hero__name {
+  margin: 0;
+  font-family: 'Fraunces', serif;
+  font-weight: 300;
+  font-size: clamp(5.5rem, 24vw, 17rem);
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+  text-align: start;
+}
+
+.hero__moon {
+  position: absolute;
+  inset-inline-end: 0;
+  inset-block-start: clamp(var(--space-2), 4vw, var(--space-12));
+  width: clamp(5rem, 16vw, 11rem);
+}
+
+.moon-mark {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.moon-mark__dark {
+  fill: var(--moon-dark);
+}
+
+.moon-mark__lit {
+  fill: var(--moon-lit);
+}
+
+.moon-mark__rim {
+  stroke: var(--moon-rim);
+  stroke-width: 1;
+}
+
+.hero__tagline {
+  max-width: 32ch;
+  margin: var(--space-8) 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3.4vw, 2.25rem);
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.25;
+  color: var(--text-muted);
+}
+
+:root[lang='ar'] .hero__tagline {
+  font-style: normal;
+  line-height: 1.6;
+}
+
 /* Links: hairline-ruled rows, set like a table of contents. */
 .link-groups {
   display: grid;
