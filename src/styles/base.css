@@ -5,46 +5,72 @@
 }
 
 html {
+  min-width: 320px;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  scroll-behavior: smooth;
 }
 
 body {
-  margin: 0;
+  position: relative;
+  isolation: isolate;
   min-height: 100dvh;
+  margin: 0;
+  overflow-x: hidden;
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-body);
-  font-size: 1.0625rem;
+  font-size: 1rem;
   line-height: 1.6;
   font-synthesis: none;
   -webkit-font-smoothing: antialiased;
-  transition: background-color var(--duration-base) var(--ease-out);
+  transition:
+    background-color var(--duration-base) var(--ease-out),
+    color var(--duration-base) var(--ease-out);
 }
 
-/* Paper grain: a tiny tiled noise texture, fixed behind everything. */
-body::before {
-  content: '';
+body::before,
+body::after {
   position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
+  content: '';
+}
+
+body::before {
   opacity: var(--grain-opacity);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+body::after {
+  background:
+    radial-gradient(ellipse at 16% 8%, rgb(109 77 194 / 0.2), transparent 34rem),
+    radial-gradient(ellipse at 88% 26%, rgb(67 93 171 / 0.14), transparent 32rem),
+    radial-gradient(ellipse at 52% 92%, rgb(112 75 168 / 0.1), transparent 38rem);
 }
 
 a {
   color: inherit;
 }
 
-button {
+button,
+input {
   font: inherit;
+}
+
+button {
   color: inherit;
 }
 
 :focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 3px;
+}
+
+::selection {
+  background: rgb(153 126 235 / 0.34);
+  color: var(--text);
 }
 
 .visually-hidden {
@@ -62,8 +88,9 @@ button {
   position: absolute;
   inset-block-start: var(--space-2);
   inset-inline-start: var(--space-2);
-  z-index: 10;
+  z-index: 20;
   padding: var(--space-2) var(--space-4);
+  border-radius: 0.75rem;
   background: var(--text);
   color: var(--bg);
   transform: translateY(-200%);
@@ -71,4 +98,18 @@ button {
 
 .skip-link:focus {
   transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
