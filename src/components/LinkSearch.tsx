@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowUpRight, Search, X } from 'lucide-react';
 import type { Link } from '../config/schema.ts';
 import { usePreferences } from '../app/PreferencesContext.tsx';
@@ -45,10 +45,6 @@ export function LinkSearch({ links, open, onClose }: LinkSearchProps) {
     if (open) inputRef.current?.focus();
   }, [open]);
 
-  function closeOnBackdrop(event: MouseEvent<HTMLDialogElement>) {
-    if (event.target === event.currentTarget) onClose();
-  }
-
   return (
     <dialog
       ref={dialogRef}
@@ -56,7 +52,6 @@ export function LinkSearch({ links, open, onClose }: LinkSearchProps) {
       aria-labelledby="search-dialog-title"
       aria-describedby="search-dialog-hint"
       onCancel={onClose}
-      onClick={closeOnBackdrop}
     >
       <div className="search-dialog__panel">
         <div className="search-dialog__heading">
@@ -77,7 +72,9 @@ export function LinkSearch({ links, open, onClose }: LinkSearchProps) {
             ref={inputRef}
             type="search"
             value={query}
-            onChange={(event) => setQuery(event.currentTarget.value)}
+            onChange={(event) => {
+              setQuery(event.currentTarget.value);
+            }}
             placeholder={t.searchPlaceholder}
             aria-label={t.searchPlaceholder}
             autoComplete="off"
