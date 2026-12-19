@@ -11,6 +11,10 @@ export interface Strings {
   copyLink: string;
   linkCopied: string;
   copyFailed: string;
+  searchLinks: string;
+  searchPlaceholder: string;
+  noSearchResults: string;
+  closeSearch: string;
   phases: Record<PhaseName, string>;
   illuminated: string;
   moonToday: string;
@@ -27,6 +31,10 @@ export const strings: Record<Locale, Strings> = {
     copyLink: 'Copy link',
     linkCopied: 'Link copied to clipboard.',
     copyFailed: 'Could not copy the link. Your browser may have blocked clipboard access.',
+    searchLinks: 'Search links',
+    searchPlaceholder: 'Search by name, handle, or platform…',
+    noSearchResults: 'No matching links.',
+    closeSearch: 'Close search',
     phases: {
       new: 'New moon',
       waxingCrescent: 'Waxing crescent',
@@ -50,6 +58,10 @@ export const strings: Record<Locale, Strings> = {
     copyLink: 'نسخ الرابط',
     linkCopied: 'تم نسخ الرابط.',
     copyFailed: 'تعذّر نسخ الرابط. ربما منع المتصفح الوصول إلى الحافظة.',
+    searchLinks: 'البحث عن رابط',
+    searchPlaceholder: 'ابحث بالاسم أو المعرّف أو المنصة…',
+    noSearchResults: 'لا توجد روابط مطابقة.',
+    closeSearch: 'إغلاق البحث',
     phases: {
       new: 'محاق',
       waxingCrescent: 'هلال متزايد',
