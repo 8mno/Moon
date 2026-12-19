@@ -73,10 +73,7 @@ export function App() {
               </p>
             </div>
 
-            <aside
-              className="phase-card phase-card--orbital"
-              aria-label={`${t.moonToday}: ${phaseLabel}`}
-            >
+            <aside className="phase-card phase-card--orbital" aria-label={`${t.moonToday}: ${phaseLabel}`}>
               <div className="phase-card__top">
                 <span className="phase-card__caption">{t.phaseCaption}</span>
                 <span className="phase-card__status" aria-hidden="true" />

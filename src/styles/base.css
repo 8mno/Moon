@@ -45,9 +45,9 @@ body::before {
 
 body::after {
   background:
-    radial-gradient(ellipse at 76% 26%, rgb(104 79 181 / 0.18), transparent 34rem),
-    radial-gradient(ellipse at 22% 68%, rgb(49 66 131 / 0.12), transparent 36rem),
-    radial-gradient(ellipse at 50% 100%, rgb(103 69 159 / 0.1), transparent 40rem);
+    radial-gradient(ellipse at 16% 8%, rgb(109 77 194 / 0.2), transparent 34rem),
+    radial-gradient(ellipse at 88% 26%, rgb(67 93 171 / 0.14), transparent 32rem),
+    radial-gradient(ellipse at 52% 92%, rgb(112 75 168 / 0.1), transparent 38rem);
 }
 
 a {
@@ -112,4 +112,13 @@ button {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+
+/* Low-contrast atmospheric light behind the star field. */
+body::after {
+  background:
+    radial-gradient(ellipse at 76% 26%, rgb(104 79 181 / 0.18), transparent 34rem),
+    radial-gradient(ellipse at 22% 68%, rgb(49 66 131 / 0.12), transparent 36rem),
+    radial-gradient(ellipse at 50% 100%, rgb(103 69 159 / 0.1), transparent 40rem);
 }
