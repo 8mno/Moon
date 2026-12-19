@@ -1296,6 +1296,10 @@
     width: min(100% - 2rem, 42rem);
   }
 
+  .hero--cinematic::before {
+    inset: 8% 0 0;
+  }
+
   .hero--cinematic {
     min-height: auto;
     grid-template-columns: minmax(0, 1fr);
