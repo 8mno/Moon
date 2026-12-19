@@ -114,7 +114,6 @@ button {
   }
 }
 
-
 /* Low-contrast atmospheric light behind the star field. */
 body::after {
   background:
