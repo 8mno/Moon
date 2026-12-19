@@ -58,7 +58,7 @@ export function LinkGroups({ links }: LinkGroupsProps) {
       {ORDER.map((category) => {
         const items = links.filter((link) => link.category === category);
         if (items.length === 0) return null;
-        const headingId = \`links-\${category}\`;
+        const headingId = `links-${category}`;
         const count = new Intl.NumberFormat('en', { minimumIntegerDigits: 2 }).format(items.length);
         return (
           <section key={category} aria-labelledby={headingId} className="link-group">
@@ -66,13 +66,13 @@ export function LinkGroups({ links }: LinkGroupsProps) {
               <h3 id={headingId} className="link-group__title">
                 {t.categories[category]}
               </h3>
-              <span className="link-group__count" aria-label={\`\${items.length} links\`}>{count}</span>
+              <span className="link-group__count" aria-label={`${items.length} links`}>{count}</span>
             </div>
             <ul className="link-group__list">
               {items.map((link) => {
                 const status = copyState?.id === link.id ? copyState.status : null;
                 const CopyIcon = status === 'copied' ? Check : Copy;
-                const copyLabel = \`\${t.copyLink}: \${link.label}\`;
+                const copyLabel = `${t.copyLink}: ${link.label}`;
                 return (
                   <li key={link.id} className="link-card__item">
                     <a
@@ -81,7 +81,7 @@ export function LinkGroups({ links }: LinkGroupsProps) {
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      <span className={\`link-card__icon link-card__icon--\${link.id}\`}>
+                      <span className={`link-card__icon link-card__icon--${link.id}`}>
                         <PlatformIcon id={link.id} />
                       </span>
                       <span className="link-card__text">
