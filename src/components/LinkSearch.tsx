@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
 import { ArrowUpRight, Search, X } from 'lucide-react';
 import type { Link } from '../config/schema.ts';
 import { usePreferences } from '../app/PreferencesContext.tsx';
@@ -45,7 +45,7 @@ export function LinkSearch({ links, open, onClose }: LinkSearchProps) {
     if (open) inputRef.current?.focus();
   }, [open]);
 
-  function closeOnBackdrop(event: React.MouseEvent<HTMLDialogElement>) {
+  function closeOnBackdrop(event: MouseEvent<HTMLDialogElement>) {
     if (event.target === event.currentTarget) onClose();
   }
 
