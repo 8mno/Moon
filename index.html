@@ -4,8 +4,24 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="dark light" />
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
     <title>Moon</title>
     <meta name="description" content="Moon — personal site." />
+    <script>
+      // Apply saved language and theme before first paint to avoid a flash.
+      // Mirrors src/lib/preferences.ts (key and shape); keep the two in sync.
+      try {
+        var p = JSON.parse(localStorage.getItem('moon:prefs') || 'null');
+        var r = document.documentElement;
+        if (p && p.v === 1) {
+          if (p.locale === 'ar' || p.locale === 'en') {
+            r.lang = p.locale;
+            r.dir = p.locale === 'ar' ? 'rtl' : 'ltr';
+          }
+          if (p.theme === 'light' || p.theme === 'dark') r.dataset.theme = p.theme;
+        }
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

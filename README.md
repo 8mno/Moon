@@ -2,7 +2,7 @@
 
 A personal site, built as a small product: typed content, bilingual (English and Arabic), dark editorial design.
 
-> Status: Phase 2 (foundation). The visible site is a placeholder shell until Phase 3.
+> Status: Phase 3 (visual identity). Bilingual shell with live moon mark, theme and language switches.
 
 ## Run it
 

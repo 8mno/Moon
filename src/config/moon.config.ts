@@ -23,8 +23,37 @@ export const rawConfig: MoonConfigInput = {
   },
   links: [
     {
+      id: 'whatsapp',
+      label: 'WhatsApp',
+      handle: '@8mon',
+      url: 'https://wa.me/@8mon',
+      category: 'contact',
+    },
+    {
+      id: 'telegram',
+      label: 'Telegram',
+      handle: '@mo8_n',
+      url: 'https://t.me/mo8_n',
+      category: 'contact',
+    },
+    {
+      id: 'instagram',
+      label: 'Instagram',
+      handle: '@8mno_',
+      url: 'https://www.instagram.com/8mno_',
+      category: 'social',
+    },
+    {
+      id: 'x',
+      label: 'X',
+      handle: '@8mno_',
+      url: 'https://x.com/8mno_',
+      category: 'social',
+    },
+    {
       id: 'github',
       label: 'GitHub',
+      handle: '8mno',
       url: 'https://github.com/8mno',
       category: 'code',
     },

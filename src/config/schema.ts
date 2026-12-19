@@ -24,6 +24,8 @@ const linkUrl = z.url({ protocol: /^(https|mailto|tel)$/ });
 export const linkSchema = z.strictObject({
   id: slug,
   label: z.string().trim().min(1),
+  /** How the account is written on screen, e.g. "@name". Optional. */
+  handle: z.string().trim().min(1).optional(),
   url: linkUrl,
   category: z.enum(['social', 'community', 'contact', 'code']),
   description: localizedText.optional(),
