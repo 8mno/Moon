@@ -18,6 +18,12 @@ export interface Strings {
   phases: Record<PhaseName, string>;
   illuminated: string;
   moonToday: string;
+  heroEyebrow: string;
+  phaseCaption: string;
+  linksEyebrow: string;
+  linksHeading: string;
+  linksDescription: string;
+  footerNote: string;
 }
 
 export const strings: Record<Locale, Strings> = {
@@ -47,6 +53,12 @@ export const strings: Record<Locale, Strings> = {
     },
     illuminated: 'lit',
     moonToday: 'The moon today',
+    heroEyebrow: 'A quiet corner of the internet',
+    phaseCaption: 'Tonight’s sky',
+    linksEyebrow: 'Around the web',
+    linksHeading: 'Find me around the web',
+    linksDescription: 'A few places where we can connect.',
+    footerNote: 'A little corner of the internet.',
   },
   ar: {
     skipToContent: 'تخطَّ إلى المحتوى',
@@ -74,5 +86,11 @@ export const strings: Record<Locale, Strings> = {
     },
     illuminated: 'مضاء',
     moonToday: 'القمر اليوم',
+    heroEyebrow: 'زاوية هادئة على الإنترنت',
+    phaseCaption: 'سماء هذه الليلة',
+    linksEyebrow: 'حساباتي على الإنترنت',
+    linksHeading: 'تجدني هنا على الإنترنت',
+    linksDescription: 'بعض المنصات التي يمكننا التواصل من خلالها.',
+    footerNote: 'زاوية صغيرة من الإنترنت.',
   },
 };
