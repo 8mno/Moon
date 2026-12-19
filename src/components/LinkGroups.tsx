@@ -1,14 +1,5 @@
 import { useState } from 'react';
-import {
-  ArrowUpRight,
-  Check,
-  Copy,
-  Code2,
-  Camera,
-  Link2,
-  MessageCircle,
-  Send,
-} from 'lucide-react';
+import { ArrowUpRight, Check, Copy, Code2, Camera, Link2, MessageCircle, Send } from 'lucide-react';
 import type { Link } from '../config/schema.ts';
 import { usePreferences } from '../app/PreferencesContext.tsx';
 
