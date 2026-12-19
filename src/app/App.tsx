@@ -1,8 +1,9 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { moonConfig } from '../config/moon.config.ts';
 import { isPlaceholder } from '../config/placeholder.ts';
 import { Controls } from '../components/Controls.tsx';
 import { LinkGroups } from '../components/LinkGroups.tsx';
+import { LinkSearch } from '../components/LinkSearch.tsx';
 import { MoonMark } from '../components/MoonMark.tsx';
 import { getMoonPhase } from '../lib/moonPhase.ts';
 import { usePreferences } from './PreferencesContext.tsx';
@@ -10,6 +11,7 @@ import { usePreferences } from './PreferencesContext.tsx';
 export function App() {
   const { profile, links } = moonConfig;
   const { locale, t } = usePreferences();
+  const [searchOpen, setSearchOpen] = useState(false);
   const phase = useMemo(() => getMoonPhase(new Date()), []);
   const tagline = profile.tagline[locale];
   const percent = new Intl.NumberFormat(locale === 'ar' ? 'ar-u-nu-latn' : 'en', {
@@ -18,6 +20,20 @@ export function App() {
   }).format(phase.illumination);
   const phaseLabel = `${t.phases[phase.name]} · ${percent} ${t.illuminated}`;
 
+  useEffect(() => {
+    function handleShortcut(event: KeyboardEvent) {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        setSearchOpen(true);
+      } else if (event.key === 'Escape') {
+        setSearchOpen(false);
+      }
+    }
+
+    window.addEventListener('keydown', handleShortcut);
+    return () => window.removeEventListener('keydown', handleShortcut);
+  }, []);
+
   return (
     <>
       <a className="skip-link" href="#main">
@@ -25,7 +41,7 @@ export function App() {
       </a>
       <div className="page">
         <header className="topbar">
-          <Controls />
+          <Controls onOpenSearch={() => setSearchOpen(true)} />
         </header>
 
         <main id="main" className="main">
@@ -49,6 +65,7 @@ export function App() {
           </span>
         </footer>
       </div>
+      <LinkSearch links={links} open={searchOpen} onClose={() => setSearchOpen(false)} />
     </>
   );
 }
