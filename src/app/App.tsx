@@ -93,7 +93,9 @@ export function App() {
                   <p className="phase-card__title">{t.moonToday}</p>
                   <p className="phase-card__value">{phaseLabel}</p>
                 </div>
-                <span className="phase-card__symbol" aria-hidden="true">✳</span>
+                <span className="phase-card__symbol" aria-hidden="true">
+                  ✳
+                </span>
               </div>
             </aside>
           </section>
