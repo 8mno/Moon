@@ -1,5 +1,5 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { PreferencesProvider } from '../app/PreferencesContext.tsx';
 import type { Link } from '../config/schema.ts';
 import { LinkGroups } from './LinkGroups.tsx';
@@ -23,6 +23,10 @@ function renderLinks() {
 }
 
 describe('LinkGroups copy action', () => {
+  afterEach(() => {
+    cleanup();
+  });
+
   beforeEach(() => {
     localStorage.clear();
   });
