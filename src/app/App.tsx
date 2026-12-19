@@ -18,7 +18,7 @@ export function App() {
     style: 'percent',
     maximumFractionDigits: 0,
   }).format(phase.illumination);
-  const phaseLabel = \`\${t.phases[phase.name]} · \${percent} \${t.illuminated}\`;
+  const phaseLabel = `${t.phases[phase.name]} · ${percent} ${t.illuminated}`;
 
   useEffect(() => {
     function handleShortcut(event: KeyboardEvent) {
@@ -76,7 +76,7 @@ export function App() {
               {isPlaceholder(tagline) ? null : <p className="hero__tagline">{tagline}</p>}
             </div>
 
-            <aside className="phase-card" aria-label={\`\${t.moonToday}: \${phaseLabel}\`}>
+            <aside className="phase-card" aria-label={`${t.moonToday}: ${phaseLabel}`}>
               <div className="phase-card__top">
                 <span className="phase-card__caption">{t.phaseCaption}</span>
                 <span className="phase-card__status" aria-hidden="true" />
