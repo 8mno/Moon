@@ -13,6 +13,10 @@ test('publishes the expected page title, canonical URL, and social links', async
     'href',
     'https://github.com/8mno',
   );
+  await expect(page.getByRole('link', { name: /WhatsApp/ })).toHaveAttribute(
+    'href',
+    'https://wa.me/8mon',
+  );
   await expect(page.getByRole('link', { name: /Telegram/ })).toHaveAttribute(
     'href',
     'https://t.me/mo8_n',
