@@ -3,8 +3,8 @@ import {
   ArrowUpRight,
   Check,
   Copy,
-  Github,
-  Instagram,
+  Code2,
+  Camera,
   Link2,
   MessageCircle,
   Send,
@@ -29,11 +29,15 @@ function PlatformIcon({ id }: { id: string }) {
     case 'telegram':
       return <Send {...iconProps} />;
     case 'instagram':
-      return <Instagram {...iconProps} />;
+      return <Camera {...iconProps} />;
     case 'x':
-      return <span className="link-card__x-mark" aria-hidden="true">𝕏</span>;
+      return (
+        <span className="link-card__x-mark" aria-hidden="true">
+          𝕏
+        </span>
+      );
     case 'github':
-      return <Github {...iconProps} />;
+      return <Code2 {...iconProps} />;
     default:
       return <Link2 {...iconProps} />;
   }
@@ -66,7 +70,9 @@ export function LinkGroups({ links }: LinkGroupsProps) {
               <h3 id={headingId} className="link-group__title">
                 {t.categories[category]}
               </h3>
-              <span className="link-group__count" aria-label={`${items.length} links`}>{count}</span>
+              <span className="link-group__count" aria-label={`${items.length} links`}>
+                {count}
+              </span>
             </div>
             <ul className="link-group__list">
               {items.map((link) => {
