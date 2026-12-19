@@ -113,3 +113,12 @@ button {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* Low-contrast atmospheric light behind the star field. */
+body::after {
+  background:
+    radial-gradient(ellipse at 76% 26%, rgb(104 79 181 / 0.18), transparent 34rem),
+    radial-gradient(ellipse at 22% 68%, rgb(49 66 131 / 0.12), transparent 36rem),
+    radial-gradient(ellipse at 50% 100%, rgb(103 69 159 / 0.1), transparent 40rem);
+}
