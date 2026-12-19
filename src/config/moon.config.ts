@@ -1,4 +1,4 @@
-import { moonConfigSchema, type MoonConfigInput } from './schema.ts';
+import type { MoonConfigInput } from './schema.ts';
 
 /**
  * Everything personal on the site lives in this one file.
@@ -61,4 +61,5 @@ export const rawConfig: MoonConfigInput = {
   projects: [],
 };
 
-export const moonConfig = moonConfigSchema.parse(rawConfig);
+/** The build-time validator checks this raw object; runtime code consumes it directly. */
+export const moonConfig: MoonConfigInput = rawConfig;
