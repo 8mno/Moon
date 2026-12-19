@@ -23,6 +23,16 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Temporary formatter diagnostic
+        run: |
+          npx prettier --write e2e/site.spec.ts src/app/App.tsx src/components/LinkGroups.tsx src/styles/layout.css
+          for file in e2e/site.spec.ts src/app/App.tsx src/components/LinkGroups.tsx src/styles/layout.css; do
+            echo "===== FORMATTED: $file ====="
+            cat "$file"
+            echo "===== END FORMATTED: $file ====="
+          done
+          echo "===== PRETTIER CHECK ====="
+          npx prettier --check e2e/site.spec.ts src/app/App.tsx src/components/LinkGroups.tsx src/styles/layout.css
       - run: npm run format:check
       - run: npm run lint
       - run: npm run typecheck
