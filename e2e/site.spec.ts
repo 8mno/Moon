@@ -47,7 +47,6 @@ test('does not overflow a narrow mobile viewport', async ({ page }) => {
   expect(dimensions.content).toBeLessThanOrEqual(dimensions.viewport);
 });
 
-
 test('opens the link search with Ctrl+K and filters results', async ({ page }) => {
   await page.goto('./');
   await page.keyboard.press('Control+k');
