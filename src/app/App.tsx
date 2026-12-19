@@ -31,7 +31,9 @@ export function App() {
     }
 
     window.addEventListener('keydown', handleShortcut);
-    return () => window.removeEventListener('keydown', handleShortcut);
+    return () => {
+      window.removeEventListener('keydown', handleShortcut);
+    };
   }, []);
 
   return (
@@ -41,7 +43,11 @@ export function App() {
       </a>
       <div className="page">
         <header className="topbar">
-          <Controls onOpenSearch={() => setSearchOpen(true)} />
+          <Controls
+            onOpenSearch={() => {
+              setSearchOpen(true);
+            }}
+          />
         </header>
 
         <main id="main" className="main">
@@ -65,7 +71,13 @@ export function App() {
           </span>
         </footer>
       </div>
-      <LinkSearch links={links} open={searchOpen} onClose={() => setSearchOpen(false)} />
+      <LinkSearch
+        links={links}
+        open={searchOpen}
+        onClose={() => {
+          setSearchOpen(false);
+        }}
+      />
     </>
   );
 }
