@@ -26,7 +26,7 @@ export const rawConfig: MoonConfigInput = {
       id: 'whatsapp',
       label: 'WhatsApp',
       handle: '@8mon',
-      url: 'https://wa.me/@8mon',
+      url: 'https://wa.me/8mon',
       category: 'contact',
     },
     {
