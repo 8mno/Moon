@@ -23,7 +23,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npx prettier --write src/app/App.tsx src/styles/layout.css && git diff -- src/app/App.tsx src/styles/layout.css
+      - run: npx prettier --write src/styles/base.css && git diff -- src/styles/base.css
       - run: npm run format:check
       - run: npm run lint
       - run: npm run typecheck
