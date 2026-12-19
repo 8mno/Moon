@@ -70,7 +70,8 @@ export function LinkGroups({ links }: LinkGroupsProps) {
                         <CopyIcon aria-hidden="true" size={18} />
                       </button>
                       <span className="visually-hidden" aria-live="polite" aria-atomic="true">
-                        {status === 'copied' ? t.linkCopied : status === 'failed' ? t.copyFailed : ''}
+                        {status === 'copied' ? t.linkCopied : null}
+                        {status === 'failed' ? t.copyFailed : null}
                       </span>
                     </div>
                   </li>
