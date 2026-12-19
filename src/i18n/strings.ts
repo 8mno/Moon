@@ -8,6 +8,9 @@ export interface Strings {
   languageName: string;
   theme: Record<'system' | 'light' | 'dark', string>;
   opensInNewTab: string;
+  copyLink: string;
+  linkCopied: string;
+  copyFailed: string;
   phases: Record<PhaseName, string>;
   illuminated: string;
   moonToday: string;
@@ -21,6 +24,9 @@ export const strings: Record<Locale, Strings> = {
     languageName: 'العربية',
     theme: { system: 'Theme: match system', light: 'Theme: light', dark: 'Theme: dark' },
     opensInNewTab: 'opens in a new tab',
+    copyLink: 'Copy link',
+    linkCopied: 'Link copied to clipboard.',
+    copyFailed: 'Could not copy the link. Your browser may have blocked clipboard access.',
     phases: {
       new: 'New moon',
       waxingCrescent: 'Waxing crescent',
@@ -41,6 +47,9 @@ export const strings: Record<Locale, Strings> = {
     languageName: 'English',
     theme: { system: 'المظهر: حسب النظام', light: 'المظهر: فاتح', dark: 'المظهر: داكن' },
     opensInNewTab: 'يفتح في تبويب جديد',
+    copyLink: 'نسخ الرابط',
+    linkCopied: 'تم نسخ الرابط.',
+    copyFailed: 'تعذّر نسخ الرابط. ربما منع المتصفح الوصول إلى الحافظة.',
     phases: {
       new: 'محاق',
       waxingCrescent: 'هلال متزايد',
