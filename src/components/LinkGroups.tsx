@@ -45,7 +45,12 @@ export function LinkGroups({ links }: LinkGroupsProps) {
                 return (
                   <li key={link.id}>
                     <div className="link-item">
-                      <a className="link-row" href={link.url} target="_blank" rel="noopener noreferrer">
+                      <a
+                        className="link-row"
+                        href={link.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
                         <span className="link-row__label">{link.label}</span>
                         {link.handle ? (
                           <span className="link-row__handle" dir="ltr">
