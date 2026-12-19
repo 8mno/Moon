@@ -23,6 +23,7 @@ The CI workflow installs the pinned Playwright test runner without adding it to 
 ```bash
 npm install --no-save --package-lock=false @playwright/test@1.66.1
 npx playwright install chromium
+npx tsc --noEmit -p tsconfig.e2e.json
 npm run build
 npx playwright test
 ```
