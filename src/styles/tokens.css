@@ -1,6 +1,6 @@
 /*
- * Design tokens. Dark is the primary theme; light is a true inverse built from
- * the same roles, not a recolour.
+ * Design tokens for the Moon glass/editorial system.
+ * Dark is the primary palette; light is a deliberate warm-lilac inverse.
  */
 :root {
   color-scheme: dark light;
@@ -12,61 +12,82 @@
   --space-2: 0.5rem;
   --space-3: 0.75rem;
   --space-4: 1rem;
+  --space-5: 1.25rem;
   --space-6: 1.5rem;
   --space-8: 2rem;
+  --space-10: 2.5rem;
   --space-12: 3rem;
   --space-16: 4rem;
   --space-24: 6rem;
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --duration-fast: 120ms;
-  --duration-base: 260ms;
+  --duration-fast: 150ms;
+  --duration-base: 320ms;
 
-  /* Dark (default) */
-  --bg: #0b0c0e;
-  --surface: #14161a;
-  --text: #ebe8e0;
-  --text-muted: #918e85;
-  --accent: #e3dcc6;
-  --focus: #f1e6b8;
-  --line: #25282d;
-  --moon-lit: #ece6d3;
-  --moon-dark: #16181c;
-  --moon-rim: #34383f;
-  --grain-opacity: 0.05;
+  --bg: #090911;
+  --surface: #11121d;
+  --surface-raised: #171827;
+  --glass: rgb(20 21 37 / 0.72);
+  --text: #f4f1ff;
+  --text-muted: #a09db4;
+  --accent: #b9a5ff;
+  --accent-strong: #9477f5;
+  --focus: #c8baff;
+  --line: rgb(194 180 255 / 0.16);
+  --line-strong: rgb(194 180 255 / 0.28);
+  --moon-lit: #f4efff;
+  --moon-dark: #242039;
+  --moon-rim: #746b9a;
+  --grain-opacity: 0.035;
+  --shadow: 0 28px 90px rgb(0 0 0 / 0.38);
+  --shadow-soft: 0 14px 44px rgb(0 0 0 / 0.2);
+  --radius-card: 1.5rem;
+  --radius-control: 999px;
 }
 
 @media (prefers-color-scheme: light) {
   :root:not([data-theme='dark']) {
-    --bg: #f2efe6;
-    --surface: #e8e4d8;
-    --text: #15140f;
-    --text-muted: #5c584e;
-    --accent: #2f2b20;
-    --focus: #6b5200;
-    --line: #d2cdbe;
-    --moon-lit: #fbf8ee;
-    --moon-dark: #24221a;
-    --moon-rim: #24221a;
-    --grain-opacity: 0.08;
+    --bg: #f4f1fa;
+    --surface: #ffffff;
+    --surface-raised: #fbf9ff;
+    --glass: rgb(255 255 255 / 0.76);
+    --text: #201b30;
+    --text-muted: #716b82;
+    --accent: #6f52c8;
+    --accent-strong: #7658d6;
+    --focus: #6847c4;
+    --line: rgb(87 66 145 / 0.14);
+    --line-strong: rgb(87 66 145 / 0.24);
+    --moon-lit: #fffdf7;
+    --moon-dark: #29243b;
+    --moon-rim: #81779c;
+    --grain-opacity: 0.045;
+    --shadow: 0 28px 80px rgb(65 48 104 / 0.12);
+    --shadow-soft: 0 14px 40px rgb(65 48 104 / 0.08);
   }
 }
 
 :root[data-theme='light'] {
-  --bg: #f2efe6;
-  --surface: #e8e4d8;
-  --text: #15140f;
-  --text-muted: #5c584e;
-  --accent: #2f2b20;
-  --focus: #6b5200;
-  --line: #d2cdbe;
-  --moon-lit: #fbf8ee;
-  --moon-dark: #24221a;
-  --moon-rim: #24221a;
-  --grain-opacity: 0.08;
+  --bg: #f4f1fa;
+  --surface: #ffffff;
+  --surface-raised: #fbf9ff;
+  --glass: rgb(255 255 255 / 0.76);
+  --text: #201b30;
+  --text-muted: #716b82;
+  --accent: #6f52c8;
+  --accent-strong: #7658d6;
+  --focus: #6847c4;
+  --line: rgb(87 66 145 / 0.14);
+  --line-strong: rgb(87 66 145 / 0.24);
+  --moon-lit: #fffdf7;
+  --moon-dark: #29243b;
+  --moon-rim: #81779c;
+  --grain-opacity: 0.045;
+  --shadow: 0 28px 80px rgb(65 48 104 / 0.12);
+  --shadow-soft: 0 14px 40px rgb(65 48 104 / 0.08);
 }
 
-/* Arabic: the Arabic face leads, and display type loses its Latin-only tricks. */
+/* Arabic: the supplied Arabic face leads; Latin display typography stays Latin. */
 :root[lang='ar'] {
   --font-display: 'JiOS AE', 'Fraunces', Georgia, serif;
   --font-body: 'JiOS AE', 'Hanken Grotesk', system-ui, sans-serif;
