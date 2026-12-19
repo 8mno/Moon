@@ -46,3 +46,20 @@ test('does not overflow a narrow mobile viewport', async ({ page }) => {
 
   expect(dimensions.content).toBeLessThanOrEqual(dimensions.viewport);
 });
+
+test('opens the link search with Ctrl+K and filters results', async ({ page }) => {
+  await page.goto('./');
+  await page.keyboard.press('Control+k');
+
+  const dialog = page.getByRole('dialog', { name: 'Search links' });
+  await expect(dialog).toBeVisible();
+  await page
+    .getByRole('searchbox', { name: 'Search by name, handle, or platform…' })
+    .fill('WhatsApp');
+  await expect(dialog.getByRole('link', { name: /WhatsApp/ })).toHaveAttribute(
+    'href',
+    'https://wa.me/8mon',
+  );
+  await page.keyboard.press('Escape');
+  await expect(dialog).not.toBeVisible();
+});

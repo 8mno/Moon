@@ -27,6 +27,7 @@ Approved decisions are recorded here so they are not asked twice.
 - **E9 — Placeholders:** text beginning with `TODO:` is never rendered.
 - **E10 — Zod stays build-only:** the browser imports the typed config object; Zod is a development dependency used by the config validator and tests.
 - **E11 — Browser tests:** Playwright runs in a separate workflow with a pinned version and Chromium only; E2E TypeScript is typechecked after the CI-only runner install.
+- **E12 — Search:** a native dialog provides local link search with Ctrl+K / Meta+K shortcuts, English/Arabic strings, and no remote search service.
 
 ## Open items
 
