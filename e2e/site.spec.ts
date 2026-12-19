@@ -5,7 +5,9 @@ test('publishes the expected page title, canonical URL, and social links', async
 
   await expect(page).toHaveTitle('Moon — Personal links');
   await expect(page.getByRole('heading', { level: 1, name: 'Moon.' })).toBeVisible();
-  await expect(page.getByRole('heading', { level: 2, name: 'Find me around the web' })).toBeVisible();
+  await expect(
+    page.getByRole('heading', { level: 2, name: 'Find me around the web' }),
+  ).toBeVisible();
   await expect(page.locator('.phase-card')).toBeVisible();
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     'href',
@@ -31,7 +33,9 @@ test('switches between English LTR and Arabic RTL', async ({ page }) => {
   await page.getByRole('button', { name: 'Switch to Arabic' }).click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'ar');
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
-  await expect(page.getByRole('heading', { level: 2, name: 'تجدني هنا على الإنترنت' })).toBeVisible();
+  await expect(
+    page.getByRole('heading', { level: 2, name: 'تجدني هنا على الإنترنت' }),
+  ).toBeVisible();
 
   await page.getByRole('button', { name: 'التبديل إلى الإنجليزية' }).click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
