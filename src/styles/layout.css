@@ -993,3 +993,384 @@
     animation: none;
   }
 }
+
+/* Cinematic lunar composition */
+.page {
+  width: min(100% - 4rem, 88rem);
+}
+
+.page::before {
+  position: fixed;
+  inset: -12%;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1px 1px at 8% 18%, rgb(240 232 255 / 0.78) 98%, transparent),
+    radial-gradient(1px 1px at 19% 72%, rgb(240 232 255 / 0.52) 98%, transparent),
+    radial-gradient(1.5px 1.5px at 32% 34%, rgb(240 232 255 / 0.68) 98%, transparent),
+    radial-gradient(1px 1px at 47% 82%, rgb(240 232 255 / 0.45) 98%, transparent),
+    radial-gradient(1px 1px at 61% 14%, rgb(240 232 255 / 0.62) 98%, transparent),
+    radial-gradient(1.5px 1.5px at 76% 54%, rgb(240 232 255 / 0.6) 98%, transparent),
+    radial-gradient(1px 1px at 91% 28%, rgb(240 232 255 / 0.52) 98%, transparent);
+  background-size: 31rem 27rem;
+  opacity: 0.62;
+  animation: star-drift 90s linear infinite alternate;
+  content: '';
+}
+
+.topbar {
+  position: relative;
+  z-index: 5;
+  padding-block: 1.35rem;
+}
+
+.hero--cinematic {
+  min-height: min(48rem, calc(100svh - 6rem));
+  grid-template-columns: minmax(0, 1fr) minmax(22rem, 0.92fr);
+  gap: clamp(1rem, 4vw, 4rem);
+  padding-block: clamp(2rem, 5vh, 4.5rem) clamp(3.5rem, 8vh, 6.5rem);
+  isolation: isolate;
+}
+
+.hero--cinematic::before {
+  position: absolute;
+  z-index: -1;
+  inset: 8% -14% 0 18%;
+  background:
+    radial-gradient(ellipse at 60% 48%, rgb(124 91 205 / 0.18), transparent 36%),
+    radial-gradient(ellipse at 72% 60%, rgb(62 75 147 / 0.13), transparent 52%);
+  filter: blur(24px);
+  content: '';
+  pointer-events: none;
+}
+
+.hero--cinematic .hero__copy {
+  padding-block: 2rem;
+  animation: hero-arrive 900ms var(--ease-out) both;
+}
+
+.hero--cinematic .hero__eyebrow {
+  margin-block-end: clamp(1.5rem, 4vh, 3rem);
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+}
+
+.hero--cinematic .hero__name {
+  position: relative;
+  width: fit-content;
+  font-size: clamp(7rem, 16vw, 14.5rem);
+  letter-spacing: -0.09em;
+  line-height: 0.78;
+  filter: drop-shadow(0 14px 42px rgb(125 91 210 / 0.12));
+}
+
+.hero--cinematic .hero__handle {
+  margin-block-start: 1.65rem;
+  padding: 0.48rem 0.95rem;
+  border-color: rgb(194 180 255 / 0.2);
+  background: linear-gradient(110deg, rgb(255 255 255 / 0.075), rgb(255 255 255 / 0.018));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.08),
+    0 8px 30px rgb(0 0 0 / 0.12);
+  backdrop-filter: blur(16px);
+}
+
+.phase-card--orbital {
+  align-self: center;
+  width: 100%;
+  max-width: 37rem;
+  justify-self: center;
+  gap: 0.2rem;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  animation: moon-arrive 1.2s var(--ease-out) 100ms both;
+}
+
+.phase-card--orbital::before {
+  display: none;
+}
+
+.phase-card--orbital .phase-card__top {
+  position: absolute;
+  inset-block-start: 1.5rem;
+  inset-inline-end: 1.25rem;
+  z-index: 4;
+  gap: 0.65rem;
+}
+
+.phase-card--orbital .phase-card__caption {
+  color: rgb(219 211 244 / 0.58);
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+}
+
+.phase-card--orbital .phase-card__visual {
+  min-height: clamp(25rem, 43vw, 37rem);
+  overflow: visible;
+}
+
+.phase-card--orbital .phase-card__visual::before {
+  width: 68%;
+  background: radial-gradient(
+    circle,
+    rgb(177 149 255 / 0.2),
+    rgb(115 92 191 / 0.09) 38%,
+    transparent 70%
+  );
+  filter: blur(34px);
+}
+
+.phase-card--orbital .phase-card__visual::after {
+  position: absolute;
+  z-index: -1;
+  width: 88%;
+  aspect-ratio: 1;
+  border: 1px solid rgb(205 190 255 / 0.12);
+  border-radius: 50%;
+  box-shadow:
+    0 0 70px rgb(140 113 222 / 0.08),
+    inset 0 0 70px rgb(140 113 222 / 0.045);
+  content: '';
+}
+
+.phase-card--orbital .moon-mark {
+  width: clamp(14rem, 25vw, 22rem);
+  filter: drop-shadow(0 0 24px rgb(220 208 255 / 0.22))
+    drop-shadow(0 24px 60px rgb(98 73 172 / 0.3));
+  animation: moon-float 9s ease-in-out infinite;
+}
+
+.phase-card--orbital .phase-card__orbit--outer {
+  width: 92%;
+  border-color: rgb(207 192 255 / 0.13);
+  transform: rotate(-18deg) scaleY(0.44);
+}
+
+.phase-card--orbital .phase-card__orbit--inner {
+  width: 76%;
+  border-style: solid;
+  border-color: rgb(207 192 255 / 0.19);
+  transform: rotate(28deg) scaleY(0.5);
+  animation: orbit-turn 72s linear infinite;
+}
+
+.phase-card--orbital .phase-card__star--one {
+  inset-block-start: 19%;
+  inset-inline-end: 18%;
+}
+
+.phase-card--orbital .phase-card__star--two {
+  inset-block-end: 20%;
+  inset-inline-start: 16%;
+}
+
+.phase-card--orbital .phase-card__bottom {
+  width: min(100%, 22rem);
+  align-self: center;
+  margin-block-start: -1.25rem;
+  padding: 0.9rem 1.1rem;
+  border: 1px solid rgb(194 180 255 / 0.14);
+  border-radius: 1rem;
+  background: linear-gradient(110deg, rgb(255 255 255 / 0.055), rgb(255 255 255 / 0.015));
+  box-shadow: 0 12px 36px rgb(0 0 0 / 0.14);
+  backdrop-filter: blur(18px);
+}
+
+.links-section {
+  position: relative;
+  padding-block: 1.5rem clamp(3rem, 7vh, 5.5rem);
+}
+
+.links-section__heading {
+  margin-block-end: 1.25rem;
+}
+
+.links-section__heading h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.links-section__description {
+  font-size: 0.86rem;
+}
+
+.link-groups {
+  gap: 0.8rem;
+}
+
+.link-group {
+  padding: 0.8rem;
+  border-color: rgb(194 180 255 / 0.13);
+  border-radius: 1.25rem;
+  background:
+    linear-gradient(145deg, rgb(255 255 255 / 0.055), transparent 58%), rgb(14 14 25 / 0.48);
+  box-shadow: 0 18px 48px rgb(0 0 0 / 0.14);
+  backdrop-filter: blur(20px);
+  transition:
+    border-color 260ms var(--ease-out),
+    transform 320ms var(--ease-out),
+    background-color 260ms var(--ease-out);
+}
+
+.link-group:hover {
+  transform: translateY(-3px);
+  border-color: rgb(194 180 255 / 0.25);
+  background-color: rgb(24 22 42 / 0.62);
+}
+
+.link-card__item {
+  background: rgb(255 255 255 / 0.018);
+}
+
+.link-card__item:hover,
+.link-card__item:focus-within {
+  transform: translateY(-2px);
+  border-color: rgb(194 180 255 / 0.24);
+  background: rgb(255 255 255 / 0.06);
+}
+
+.footer {
+  border-color: rgb(194 180 255 / 0.12);
+}
+
+@keyframes star-drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(1.5%, -1%, 0);
+  }
+}
+
+@keyframes hero-arrive {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes moon-arrive {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes moon-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+@media (max-width: 68rem) {
+  .hero--cinematic {
+    grid-template-columns: minmax(0, 1fr) minmax(19rem, 0.9fr);
+  }
+
+  .hero--cinematic .hero__name {
+    font-size: clamp(6rem, 15vw, 11rem);
+  }
+
+  .phase-card--orbital .phase-card__visual {
+    min-height: 28rem;
+  }
+}
+
+@media (max-width: 48rem) {
+  .page {
+    width: min(100% - 2rem, 42rem);
+  }
+
+  .hero--cinematic::before {
+    inset: 8% 0 0;
+  }
+
+  .hero--cinematic {
+    min-height: auto;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.25rem;
+    padding-block: 3rem 3rem;
+  }
+
+  .hero--cinematic .hero__copy {
+    padding-block: 1rem 0;
+  }
+
+  .hero--cinematic .hero__eyebrow {
+    margin-block-end: 1.65rem;
+  }
+
+  .hero--cinematic .hero__name {
+    font-size: clamp(6.5rem, 25vw, 10rem);
+  }
+
+  .phase-card--orbital {
+    max-width: 34rem;
+  }
+
+  .phase-card--orbital .phase-card__visual {
+    min-height: clamp(22rem, 82vw, 29rem);
+  }
+
+  .phase-card--orbital .moon-mark {
+    width: clamp(13rem, 48vw, 18rem);
+  }
+
+  .phase-card--orbital .phase-card__top {
+    inset-block-start: 0.75rem;
+  }
+
+  .phase-card--orbital .phase-card__bottom {
+    margin-block-start: -0.75rem;
+  }
+}
+
+@media (max-width: 34rem) {
+  .page {
+    width: min(100% - 1.25rem, 28rem);
+  }
+
+  .hero--cinematic {
+    padding-block: 2.5rem 2.25rem;
+  }
+
+  .hero--cinematic .hero__name {
+    font-size: clamp(5.4rem, 27vw, 7.8rem);
+  }
+
+  .phase-card--orbital .phase-card__visual {
+    min-height: 21rem;
+  }
+
+  .phase-card--orbital .phase-card__orbit--outer {
+    width: 92%;
+  }
+
+  .phase-card--orbital .phase-card__bottom {
+    width: min(100% - 1rem, 22rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page::before,
+  .phase-card--orbital,
+  .phase-card--orbital .moon-mark,
+  .hero--cinematic .hero__copy {
+    animation: none;
+  }
+}

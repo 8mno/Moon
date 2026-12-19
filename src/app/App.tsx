@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
 import { moonConfig } from '../config/moon.config.ts';
-import { isPlaceholder } from '../config/placeholder.ts';
 import { Controls } from '../components/Controls.tsx';
 import { LinkGroups } from '../components/LinkGroups.tsx';
 import { LinkSearch } from '../components/LinkSearch.tsx';
@@ -13,7 +12,6 @@ export function App() {
   const { locale, t } = usePreferences();
   const [searchOpen, setSearchOpen] = useState(false);
   const phase = useMemo(() => getMoonPhase(new Date()), []);
-  const tagline = profile.tagline[locale];
   const percent = new Intl.NumberFormat(locale === 'ar' ? 'ar-u-nu-latn' : 'en', {
     style: 'percent',
     maximumFractionDigits: 0,
@@ -60,7 +58,7 @@ export function App() {
         </header>
 
         <main id="main" className="main">
-          <section className="hero" aria-labelledby="name">
+          <section className="hero hero--cinematic" aria-labelledby="name">
             <div className="hero__copy">
               <p className="hero__eyebrow">
                 <span className="hero__eyebrow-mark" aria-hidden="true" />
@@ -73,10 +71,12 @@ export function App() {
               <p className="hero__handle" dir="ltr">
                 @{profile.handle}
               </p>
-              {isPlaceholder(tagline) ? null : <p className="hero__tagline">{tagline}</p>}
             </div>
 
-            <aside className="phase-card" aria-label={`${t.moonToday}: ${phaseLabel}`}>
+            <aside
+              className="phase-card phase-card--orbital"
+              aria-label={`${t.moonToday}: ${phaseLabel}`}
+            >
               <div className="phase-card__top">
                 <span className="phase-card__caption">{t.phaseCaption}</span>
                 <span className="phase-card__status" aria-hidden="true" />
