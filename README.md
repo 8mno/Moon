@@ -2,7 +2,7 @@
 
 A personal site, built as a small product: typed content, bilingual (English and Arabic), dark editorial design.
 
-> Status: Phase 5 — accessible link utilities, browser smoke tests, and search/social metadata.
+> Status: Phase 6 — keyboard-first link search, browser smoke tests, and SEO foundations.
 
 ## Run it
 
@@ -15,6 +15,8 @@ npm run lint && npm run format:check
 ```
 
 Requires Node 22 or newer.
+
+Press **Ctrl+K** (or **⌘K** on macOS) to open the link search palette. It searches names, handles, platforms, and destinations in English and Arabic.
 
 ## Browser tests
 
