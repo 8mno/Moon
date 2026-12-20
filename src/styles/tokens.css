@@ -46,6 +46,7 @@
   --group-bg-hover: rgb(24 22 42 / 0.62);
   --item-bg: rgb(255 255 255 / 0.018);
   --item-bg-hover: rgb(255 255 255 / 0.06);
+  --pill-bg: linear-gradient(110deg, rgb(255 255 255 / 0.075), rgb(255 255 255 / 0.018));
   --grain-opacity: 0.035;
   --shadow: 0 28px 90px rgb(0 0 0 / 0.38);
   --shadow-soft: 0 14px 44px rgb(0 0 0 / 0.2);
@@ -77,6 +78,7 @@
     --group-bg-hover: rgb(255 255 255 / 0.9);
     --item-bg: rgb(111 82 200 / 0.045);
     --item-bg-hover: rgb(111 82 200 / 0.09);
+    --pill-bg: rgb(255 255 255 / 0.78);
     --grain-opacity: 0.045;
     --shadow: 0 28px 80px rgb(65 48 104 / 0.12);
     --shadow-soft: 0 14px 40px rgb(65 48 104 / 0.08);
@@ -106,6 +108,7 @@
   --group-bg-hover: rgb(255 255 255 / 0.9);
   --item-bg: rgb(111 82 200 / 0.045);
   --item-bg-hover: rgb(111 82 200 / 0.09);
+  --pill-bg: rgb(255 255 255 / 0.78);
   --grain-opacity: 0.045;
   --shadow: 0 28px 80px rgb(65 48 104 / 0.12);
   --shadow-soft: 0 14px 40px rgb(65 48 104 / 0.08);
