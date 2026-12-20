@@ -185,7 +185,9 @@ test('animates the search dialog open and keeps focus in the search field', asyn
 test('link cards remain hoverable after their entrance animation', async ({ page }) => {
   await page.goto('./');
   const group = page.locator('.link-group').first();
-  await page.waitForTimeout(1500);
+  await group.evaluate((node) =>
+    Promise.all(node.getAnimations().map((animation) => animation.finished)),
+  );
   await group.hover();
   await expect
     .poll(() => group.evaluate((node) => getComputedStyle(node).transform))
