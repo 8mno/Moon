@@ -1238,6 +1238,71 @@
   border-color: rgb(194 180 255 / 0.12);
 }
 
+@keyframes group-arrive {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+  }
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.98);
+  }
+}
+
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Links arrive in sequence after the hero; `backwards` fill keeps hover transforms working. */
+.link-group {
+  animation: group-arrive 700ms var(--ease-out) backwards;
+}
+
+.link-group:nth-child(1) {
+  animation-delay: 420ms;
+}
+
+.link-group:nth-child(2) {
+  animation-delay: 520ms;
+}
+
+.link-group:nth-child(3) {
+  animation-delay: 620ms;
+}
+
+.link-group:nth-child(n + 4) {
+  animation-delay: 720ms;
+}
+
+.search-dialog[open] {
+  animation: dialog-in 220ms var(--ease-out);
+}
+
+.search-dialog[open]::backdrop {
+  animation: backdrop-in 220ms ease-out;
+}
+
+/* Older and touch devices: skip the expensive blur on always-visible surfaces. */
+@media (max-width: 48rem), (hover: none) {
+  .link-group,
+  .hero--cinematic .hero__handle,
+  .phase-card--orbital .phase-card__bottom,
+  .control,
+  .search-dialog,
+  .search-dialog::backdrop {
+    backdrop-filter: none;
+  }
+
+  .hero--cinematic::before {
+    filter: none;
+  }
+}
+
 @keyframes star-drift {
   from {
     transform: translate3d(0, 0, 0);
@@ -1385,6 +1450,12 @@
   .phase-card--orbital .moon-mark,
   .phase-card--orbital .phase-card__orbit--inner,
   .hero--cinematic .hero__copy {
+    animation: none;
+  }
+
+  .link-group,
+  .search-dialog[open],
+  .search-dialog[open]::backdrop {
     animation: none;
   }
 
