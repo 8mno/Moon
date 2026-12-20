@@ -14,14 +14,14 @@ describe('browser bundle hygiene', () => {
   it('keeps Zod out of runtime code (it is build-time validation only, see E10)', () => {
     const offenders = sourceFiles('src')
       .filter((file) => !file.endsWith(join('config', 'schema.ts')))
-      .filter((file) => /from ['"]zod['"]/.test(readFileSync(file, 'utf8')));
+      .filter((file) => /['"]zod(\/[^'"]*)?['"]/.test(readFileSync(file, 'utf8')));
     expect(offenders).toEqual([]);
   });
 
   it('never imports the Zod schema module at runtime', () => {
     const offenders = sourceFiles('src').filter((file) =>
-      /^import (?!type)[^;]*config\/schema|^import (?!type)[^;]*from '\.\/schema/m.test(
-        readFileSync(file, 'utf8'),
+      /(?:import|export)\s(?!type\s)[^;]*['"][^'"]*config\/schema(?:\.ts)?['"]/.test(
+        readFileSync(file, 'utf8').replace(/import\s+type\s[^;]*;/g, ''),
       ),
     );
     expect(offenders).toEqual([]);
