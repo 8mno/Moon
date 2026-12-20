@@ -21,6 +21,9 @@ describe('preferences storage', () => {
     'not json',
     '{"v":2,"theme":"dark","locale":"en"}',
     '{"v":1,"theme":"neon","locale":"en"}',
+    '{"v":1,"theme":"dark","locale":"fr"}',
+    'null',
+    '[]',
   ])('falls back to defaults for bad data %s', (raw) => {
     localStorage.setItem(PREFS_KEY, raw);
     expect(readPrefs(defaults)).toEqual(defaults);

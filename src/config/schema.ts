@@ -1,8 +1,8 @@
 import { z } from 'zod';
 
-/** Locales the site supports. Arabic is rendered right-to-left. */
-export const LOCALES = ['en', 'ar'] as const;
-export type Locale = (typeof LOCALES)[number];
+import { LOCALES } from './locales.ts';
+
+export { LOCALES, type Locale } from './locales.ts';
 
 /** Text that must exist in every supported locale. */
 export const localizedText = z.strictObject({
