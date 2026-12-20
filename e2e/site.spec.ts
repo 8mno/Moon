@@ -72,3 +72,89 @@ test('opens the link search with Ctrl+K and filters results', async ({ page }) =
   await page.keyboard.press('Escape');
   await expect(dialog).not.toBeVisible();
 });
+
+const viewports = [
+  { name: '360px mobile', width: 360, height: 800 },
+  { name: '390px mobile', width: 390, height: 844 },
+  { name: 'tablet', width: 820, height: 1180 },
+  { name: 'desktop', width: 1440, height: 900 },
+];
+
+for (const locale of ['en', 'ar'] as const) {
+  for (const viewport of viewports) {
+    test(`lays out without overflow, with a lit moon: ${locale} at ${viewport.name}`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: viewport.width, height: viewport.height });
+      await page.addInitScript((value) => {
+        localStorage.setItem('moon:prefs', JSON.stringify({ v: 1, theme: 'dark', locale: value }));
+      }, locale);
+      await page.goto('./');
+      await expect(page.locator('html')).toHaveAttribute('lang', locale);
+
+      const dimensions = await page.evaluate(() => ({
+        viewport: document.documentElement.clientWidth,
+        content: document.documentElement.scrollWidth,
+      }));
+      expect(dimensions.content).toBeLessThanOrEqual(dimensions.viewport);
+
+      // The moon must never fall back to an unstyled black disc.
+      const lit = page.locator('.moon-mark__lit');
+      await expect(lit).toHaveAttribute('fill', /^url\(#/);
+      const dark = await page
+        .locator('.moon-mark__dark')
+        .evaluate((node) => getComputedStyle(node).fill);
+      expect(dark).not.toBe('rgb(0, 0, 0)');
+
+      // The phase card text must stay readable instead of wrapping word by word.
+      const card = await page.locator('.phase-card__bottom').boundingBox();
+      expect(card?.width ?? 0).toBeGreaterThan(200);
+    });
+  }
+}
+
+test('shows the configured tagline in the active language', async ({ page }) => {
+  await page.goto('./');
+  await expect(page.getByText('Say hello. I’m always up for a conversation.')).toBeVisible();
+  await page.getByRole('button', { name: 'Switch to Arabic' }).click();
+  await expect(page.getByText('تواصل معي، يسعدني الحديث معك.')).toBeVisible();
+});
+
+test('switches theme and keeps the moon visible in both themes', async ({ page }) => {
+  await page.goto('./');
+  const toggle = page.locator('.controls button').last();
+  for (let i = 0; i < 3; i += 1) {
+    await toggle.click();
+    await expect(page.locator('.moon-mark__lit')).toBeVisible();
+  }
+});
+
+test('stops looping animations when reduced motion is requested', async ({ browser }) => {
+  const context = await browser.newContext({ reducedMotion: 'reduce' });
+  const page = await context.newPage();
+  await page.goto('./');
+  const names = await page.evaluate(() =>
+    [
+      '.phase-card--orbital .moon-mark',
+      '.phase-card--orbital .phase-card__orbit--inner',
+      '.hero--cinematic .hero__copy',
+    ].map((selector) => {
+      const node = document.querySelector(selector);
+      return node ? getComputedStyle(node).animationName : 'missing';
+    }),
+  );
+  expect(names).toEqual(['none', 'none', 'none']);
+  await context.close();
+});
+
+test('copies a link to the clipboard and announces it', async ({ browser }) => {
+  const context = await browser.newContext();
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  const page = await context.newPage();
+  await page.goto('./');
+  const item = page.locator('.link-card__item', { hasText: 'WhatsApp' });
+  await item.locator('.link-card__copy').click();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('https://wa.me/8mon');
+  await expect(item.locator('[aria-live="polite"]')).not.toBeEmpty();
+  await context.close();
+});

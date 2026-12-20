@@ -47,7 +47,6 @@ export function App() {
             </span>
             <span className="brand__copy">
               <span className="brand__name">{profile.name}</span>
-              <span className="brand__caption">{t.heroEyebrow}</span>
             </span>
           </a>
           <Controls
@@ -68,6 +67,7 @@ export function App() {
                 {profile.name}
                 <span className="hero__name-period">.</span>
               </h1>
+              <p className="hero__tagline">{profile.tagline[locale]}</p>
               <p className="hero__handle" dir="ltr">
                 @{profile.handle}
               </p>
