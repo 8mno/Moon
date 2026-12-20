@@ -1,5 +1,4 @@
-import { z } from 'zod';
-import { LOCALES, type Locale } from '../config/schema.ts';
+import { LOCALES, type Locale } from '../config/locales.ts';
 
 export const THEMES = ['system', 'light', 'dark'] as const;
 export type ThemePref = (typeof THEMES)[number];
@@ -10,11 +9,17 @@ export type ThemePref = (typeof THEMES)[number];
  */
 export const PREFS_KEY = 'moon:prefs';
 
-const prefsSchema = z.object({
-  v: z.literal(1),
-  theme: z.enum(THEMES),
-  locale: z.enum(LOCALES),
-});
+function isOneOf<T extends string>(options: readonly T[], value: unknown): value is T {
+  return typeof value === 'string' && (options as readonly string[]).includes(value);
+}
+
+/** Returns the stored preferences if they match the current shape, otherwise null. */
+function parsePrefs(value: unknown): Prefs | null {
+  if (typeof value !== 'object' || value === null) return null;
+  const { v, theme, locale } = value as Record<string, unknown>;
+  if (v !== 1 || !isOneOf(THEMES, theme) || !isOneOf(LOCALES, locale)) return null;
+  return { theme, locale };
+}
 
 export interface Prefs {
   theme: ThemePref;
@@ -26,8 +31,7 @@ export function readPrefs(defaults: Prefs): Prefs {
   try {
     const raw = localStorage.getItem(PREFS_KEY);
     if (raw === null) return defaults;
-    const parsed = prefsSchema.safeParse(JSON.parse(raw));
-    return parsed.success ? { theme: parsed.data.theme, locale: parsed.data.locale } : defaults;
+    return parsePrefs(JSON.parse(raw)) ?? defaults;
   } catch {
     return defaults;
   }
