@@ -138,12 +138,13 @@ test('stops looping animations when reduced motion is requested', async ({ brows
       '.phase-card--orbital .moon-mark',
       '.phase-card--orbital .phase-card__orbit--inner',
       '.hero--cinematic .hero__copy',
+      '.link-group',
     ].map((selector) => {
       const node = document.querySelector(selector);
       return node ? getComputedStyle(node).animationName : 'missing';
     }),
   );
-  expect(names).toEqual(['none', 'none', 'none']);
+  expect(names).toEqual(['none', 'none', 'none', 'none']);
   await context.close();
 });
 
@@ -157,4 +158,36 @@ test('copies a link to the clipboard and announces it', async ({ browser }) => {
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('https://wa.me/8mon');
   await expect(item.locator('[aria-live="polite"]')).not.toBeEmpty();
   await context.close();
+});
+
+test('skips expensive blur filters on small screens', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('./');
+  const filters = await page.evaluate(() =>
+    ['.link-group', '.hero__handle', '.phase-card__bottom'].map(
+      (selector) => getComputedStyle(document.querySelector(selector) as Element).backdropFilter,
+    ),
+  );
+  expect(filters).toEqual(['none', 'none', 'none']);
+});
+
+test('animates the search dialog open and keeps focus in the search field', async ({ page }) => {
+  await page.goto('./');
+  await page.keyboard.press('Control+k');
+  const dialog = page.getByRole('dialog', { name: 'Search links' });
+  await expect(dialog).toBeVisible();
+  expect(await dialog.evaluate((node) => getComputedStyle(node).animationName)).toBe('dialog-in');
+  await expect(page.getByRole('searchbox')).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(dialog).not.toBeVisible();
+});
+
+test('link cards remain hoverable after their entrance animation', async ({ page }) => {
+  await page.goto('./');
+  const group = page.locator('.link-group').first();
+  await page.waitForTimeout(1500);
+  await group.hover();
+  await expect
+    .poll(() => group.evaluate((node) => getComputedStyle(node).transform))
+    .not.toBe('none');
 });
